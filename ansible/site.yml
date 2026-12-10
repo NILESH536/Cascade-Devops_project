@@ -1,0 +1,32 @@
+---
+- name: Bootstrap CascadeGuard EC2 and deploy Docker Compose stack
+  hosts: cascadeguard
+  become: true
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install Docker and Docker Compose
+      apt:
+        name:
+          - docker.io
+          - docker-compose
+        state: present
+
+    - name: Ensure Docker service is running
+      service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Ensure application directory exists
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Start CascadeGuard containers
+      command: docker-compose -f {{ app_dir }}/docker/docker-compose.yml up -d
+      args:
+        chdir: "{{ app_dir }}"
