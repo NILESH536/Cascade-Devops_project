@@ -1,3 +1,263 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Green/Teal theme inspired by the inspire project */
+    --background: 135 20% 98%;
+    --foreground: 135 15% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 135 15% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 135 15% 12%;
+    --primary: 155 55% 42%;
+    --primary-foreground: 155 5% 98%;
+    --secondary: 120 5% 96%;
+    --secondary-foreground: 135 15% 12%;
+    --muted: 120 5% 96%;
+    --muted-foreground: 120 5% 55%;
+    --accent: 155 60% 55%;
+    --accent-foreground: 155 5% 98%;
+    --destructive: 27 87% 67%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 120 10% 92%;
+    --input: 120 10% 92%;
+    --ring: 155 55% 42%;
+    --radius: 1rem;
+
+    --chart-1: 155 55% 42%;
+    --chart-2: 155 60% 55%;
+    --chart-3: 155 65% 65%;
+    --chart-4: 155 70% 75%;
+    --chart-5: 155 75% 85%;
+
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 135 15% 12%;
+    --sidebar-primary: 155 55% 42%;
+    --sidebar-primary-foreground: 155 5% 98%;
+    --sidebar-accent: 120 5% 96%;
+    --sidebar-accent-foreground: 135 15% 12%;
+    --sidebar-border: 120 10% 92%;
+    --sidebar-ring: 155 55% 42%;
+  }
+
+  .dark {
+    --background: 155 10% 12%;
+    --foreground: 155 5% 98%;
+    --card: 155 10% 15%;
+    --card-foreground: 155 5% 98%;
+    --popover: 155 10% 15%;
+    --popover-foreground: 155 5% 98%;
+    --primary: 155 60% 55%;
+    --primary-foreground: 155 5% 98%;
+    --secondary: 155 10% 20%;
+    --secondary-foreground: 155 5% 98%;
+    --muted: 155 10% 20%;
+    --muted-foreground: 155 5% 65%;
+    --accent: 155 60% 55%;
+    --accent-foreground: 155 5% 98%;
+    --destructive: 25 75% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 155 10% 25%;
+    --input: 155 10% 25%;
+    --ring: 155 60% 55%;
+
+    --chart-1: 155 55% 42%;
+    --chart-2: 155 60% 55%;
+    --chart-3: 155 65% 65%;
+    --chart-4: 155 70% 75%;
+    --chart-5: 155 75% 85%;
+
+    --sidebar: 155 10% 15%;
+    --sidebar-foreground: 155 5% 98%;
+    --sidebar-primary: 155 60% 55%;
+    --sidebar-primary-foreground: 155 5% 98%;
+    --sidebar-accent: 155 10% 20%;
+    --sidebar-accent-foreground: 155 5% 98%;
+    --sidebar-border: 155 10% 25%;
+    --sidebar-ring: 155 60% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted)) 50%, hsl(var(--background)) 100%);
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-primary-foreground;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-background/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .glass-strong {
+    @apply bg-background/95 backdrop-blur-2xl border border-border/30;
+  }
+
+  .glass-card {
+    @apply bg-gradient-to-br from-background/80 to-background/90 backdrop-blur-xl border border-border/30 rounded-2xl shadow-glass;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-primary/30 hover:shadow-glow-lg hover:-translate-y-1;
+  }
+
+  .btn-primary {
+    @apply relative px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl
+           shadow-lg shadow-primary/25 hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply relative px-6 py-3 bg-secondary text-secondary-foreground font-semibold rounded-xl border border-border
+           hover:bg-secondary/80 hover:border-border hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply relative px-4 py-2 text-muted-foreground font-medium rounded-lg hover:text-foreground hover:bg-accent
+           transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply relative px-6 py-3 border border-border bg-background text-foreground font-semibold rounded-xl
+           hover:bg-accent hover:text-accent-foreground hover:border-border hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:border-ring/50
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .label-text {
+    @apply block text-sm font-medium text-muted-foreground mb-2;
+  }
+
+  .metric-card {
+    @apply glass-card p-6 relative overflow-hidden;
+  }
+
+  .metric-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10 opacity-0 transition-opacity duration-300;
+  }
+
+  .metric-card:hover::before {
+    @apply opacity-100;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted-foreground font-medium
+           hover:text-foreground hover:bg-accent transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  .sidebar-link-active {
+    @apply bg-primary text-primary-foreground shadow-lg shadow-primary/20;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold text-foreground tabular-nums;
+  }
+
+  .stat-label {
+    @apply text-sm text-muted-foreground font-medium;
+  }
+
+  .stat-change-positive {
+    @apply text-primary font-medium flex items-center gap-1;
+  }
+
+  .stat-change-negative {
+    @apply text-destructive font-medium flex items-center gap-1;
+  }
+
+  .tooltip-custom {
+    @apply glass-strong px-3 py-2 rounded-lg text-sm text-foreground shadow-glow border border-primary/20;
+  }
+
+  .page-transition {
+    @apply animate-slide-up;
+  }
+
+  .stagger-item {
+    @apply opacity-0 animate-slide-up;
+    animation-fill-mode: forwards;
+  }
+
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+
+  .perspective-1000 { perspective: 1000px; }
+  .transform-style-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; }
+
+  .mask-gradient {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-primary/80 to-accent bg-clip-text text-transparent;
+  }
+
+  .text-gradient-dark {
+    @apply bg-gradient-to-r from-muted-foreground via-muted-foreground/80 to-muted-foreground/60 bg-clip-text text-transparent;
+  }
+
+  .border-gradient {
+    @apply relative;
+  }
+
+  .border-gradient::before {
+    content: '';
+    @apply absolute inset-0 rounded-[inherit] bg-gradient-to-r from-primary/50 to-accent/50 -z-10 opacity-0 transition-opacity duration-300;
+  }
+
+  .border-gradient:hover::before {
+    @apply opacity-100;
+  }
+}

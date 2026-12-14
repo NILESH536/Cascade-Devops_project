@@ -57,6 +57,16 @@ resource "aws_security_group" "app_sg" {
   }
 }
 
+resource "aws_key_pair" "deployer" {
+  key_name   = var.ssh_key_name
+  public_key = file("~/.ssh/${var.ssh_key_name}.pub")
+
+  tags = {
+    Name        = "cascadeguard-${var.env_name}-key"
+    Environment = var.env_name
+  }
+}
+
 resource "aws_instance" "app_server" {
   ami                    = "ami-0f5ee92e2d63afc18"
   instance_type          = var.instance_type
